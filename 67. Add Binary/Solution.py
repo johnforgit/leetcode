@@ -1,10 +1,11 @@
+Using Half Adder
+
 class Solution:
-    def addBinary(self, a: str, b: str) -> str:
-        a, b = int(a, 2), int(b, 2)
+    def addBinary(self, a, b) -> str:
+        x, y = int(a, 2), int(b, 2)
+        while y:
+            x, y = x ^ y, (x & y) << 1
+        return bin(x)[2:]
 
-        while b:
-            without_carry = a^b
-            carry = (a&b)<<1
-            a, b = without_carry, carry
 
-        return bin(a)[2:]
+Using Full Adder
