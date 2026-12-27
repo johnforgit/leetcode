@@ -1,0 +1,221 @@
+===========
+Solution.py
+===========
+
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def kthSmallest(self, root: TreeNode | None, k: int) -> int:
+        
+
+        '''
+        There are two approaches to this problem
+        1. Read all values of the tree into a list and sort it
+            Return list[k-1]
+            As the list is sorted, it's guaranteed to give the kth smallest
+            element
+        2. The tree is already sorted. So we travel to the leftmost leaf node
+            and traverse backwards from there. We return the kth node we
+            encounter while traversing from the leftmost leaf node
+        '''
+        
+        '''
+        1st method
+        values = []
+        waiting = [root]
+        while waiting:
+            # pop() take the last item of the list
+            node = waiting.pop()
+            # None means a missing child
+            if node is None:
+                continue
+            values.append(node.val)
+            waiting.append(node.right)
+            waiting.append(node.left)
+           values.sort()
+           return values[k-1]
+        '''
+
+        # 2nd method
+        path = []
+        node = root
+        while True:
+            # None marks a missing child
+            while node:
+                path.append(node)
+                node = node.left
+            # take the most recent node off the path
+            node = path.pop()
+            k -= 1
+            if k==0:
+                return node.val
+            node = node.right
+			
+	
+
+
+# runtime - 0ms
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def kthSmallest(self, root: TreeNode | None, k: int) -> int:
+        # inorder traversal of bst gives sorted array
+
+        self.res = None
+        self.k = 0
+        self.earlyinorder(root, k)
+        return self.res
+    
+    def earlyinorder(self, root, k):
+        if not root or self.res is not None:
+            return
+
+        self.earlyinorder(root.left, k)
+        self.k+=1
+        if self.k==k:
+            self.res = root.val
+            return
+        self.earlyinorder(root.right, k)
+
+
+
+        	
+
+=============			
+Solution.java
+=============
+
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+class Solution {
+    public int kthSmallest(TreeNode root, int k) {
+        Deque<TreeNode> path = new ArrayDeque<>();
+        TreeNode node = root;
+
+        while (true) {
+            while (node != null) {
+                path.push(node);
+                node = node.left;
+            }
+
+            node = path.pop();
+            k--;
+            if (k == 0) {
+                return node.val;
+            }
+
+            node = node.right;
+        }
+    }
+}
+
+
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution 
+{
+    
+	int count = 0;
+	int result = Integer.MIN_VALUE;
+
+	public int kthSmallest(TreeNode root, int k) 
+	{
+		traverse(root, k);
+		return result;
+	}
+
+	public void traverse(TreeNode root, int k) 
+	{
+		if(root == null) return;
+		traverse(root.left, k);
+		count ++;
+		if(count == k) result = root.val;
+		traverse(root.right, k);       
+	}
+}
+
+
+============
+Solution.cpp
+============
+
+
+#include <stack>
+
+class Solution {
+public:
+    int kthSmallest(TreeNode* root, int k) {
+        std::stack<TreeNode*> path;
+        TreeNode* node = root;
+
+        while (true) {
+            while (node != nullptr) {
+                path.push(node);
+                node = node->left;
+            }
+
+            node = path.top();
+            path.pop();
+            --k;
+            if (k == 0) {
+                return node->val;
+            }
+
+            node = node->right;
+        }
+    }
+};
+
+
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+
+    int inorder(TreeNode* root, int k, int &count){
+        if(root==NULL) return -1;
+        int left = inorder(root->left, k, count);
+        if(left != -1) return left;
+        count++;
+        if(count == k) return root->val;
+        return inorder(root->right, k, count);
+    }
+
+    int kthSmallest(TreeNode* root, int k) {
+        int count = 0;
+        return inorder(root,k,count);
+    }
+};
