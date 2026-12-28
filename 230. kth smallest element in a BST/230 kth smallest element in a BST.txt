@@ -94,9 +94,6 @@ Solution.java
 =============
 
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 class Solution {
     public int kthSmallest(TreeNode root, int k) {
         Deque<TreeNode> path = new ArrayDeque<>();
